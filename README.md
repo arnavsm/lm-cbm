@@ -1,2 +1,2 @@
-# lm-cbm
-code for investigating if concept bottleneck models for medical imaging respect locality
+# Evaluating Concept Locality in Medical Concept Bottleneck Models
+This repository contains the code for the project investigating whether Concept Bottleneck Models (CBMs) respect concept locality, with a focus on their application in the medical imaging domain.The core goal of this work is to systematically evaluate if the concepts learned by CBMs are "faithful" by measuring if they are grounded in the correct spatial regions of an image. When models fail to respect locality, their explanations become untrustworthy as they rely on spurious correlations.
