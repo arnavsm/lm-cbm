@@ -1,0 +1,35 @@
+name: conc
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch
+  - torchvision
+  - torchaudio
+  - torchmetrics
+  - pytorch-cuda=12.1 
+  - numpy
+  - scipy
+  - scikit-learn
+  - scikit-image
+  - matplotlib
+  - pandas
+  - tqdm
+  - pillow
+  - ipykernel
+  - jupyterlab
+  - opencv
+  - joblib
+  - wandb
+  - pip:
+      - captum
+      - gpustat
+      - cbm
+      - nvitop
+      - uv
+      - seaborn  
+      - jsonargparse
