@@ -66,8 +66,21 @@ class CUBDataset(Dataset):
         img_path = img_data['img_path']
         img_path = self.path_transform(img_path)
         
-        img = Image.open(img_path).convert('RGB')
-        
+        if img_path.lower().endswith(".dicom") or img_path.lower().endswith(".dcm"):
+            import pydicom
+            dicom_data = pydicom.dcmread(img_path)
+            pixel_array = dicom_data.pixel_array.astype(np.float32)
+            # normalize to 0–255
+            pixel_array -= pixel_array.min()
+            if pixel_array.max() > 0:
+                pixel_array /= pixel_array.max()
+            pixel_array *= 255.0
+            pixel_array = pixel_array.astype(np.uint8)
+            # convert to RGB PIL.Image
+            img = Image.fromarray(pixel_array).convert("RGB")
+        else:
+            img = Image.open(img_path).convert("RGB")
+                
         class_label = img_data['class_label']
         if self.transform:
             img = self.transform(img)
@@ -199,6 +212,9 @@ def load_data(pkl_paths, use_attr, no_img, batch_size, uncertain_label=False, n_
 
     if path_transform == None:
         path_transform = lambda path: "datasets/"+path
+    else:
+        path_transform = lambda path: "/DATA/arnav/"+path
+
             
     dataset = CUBDataset(pkl_paths, use_attr, no_img, uncertain_label, image_dir, n_class_attr, experiment_name,transform,path_transform = path_transform,concept_restriction=concept_restriction)
             

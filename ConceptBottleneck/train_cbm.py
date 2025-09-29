@@ -148,6 +148,8 @@ def main(args):
     os.makedirs(f"results/{dataset}", exist_ok=True)
 
     log_folder = get_log_folder(args)
+    if dataset == "vindxr":
+        dataset_folder = "/DATA/arnav"
 
     if model_type == "independent":
         cmd1 = (

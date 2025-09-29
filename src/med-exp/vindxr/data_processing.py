@@ -4,23 +4,20 @@ import os
 from tqdm import tqdm
 
 # --- Configuration ---
-# 1. Path to your CSV file
-DATA_DIR = "/DATA/arnav/vindxr/physionet.org/files/vindr-cxr/1.0.0"
+DATA_DIR = "/DATA/arnav/vindxr"
 ANNOT_DIR = "annotations"
-TRAIN_IMG_DIR = "train"
-TEST_IMG_DIR = "test"
-TRAIN_CSV_PATH = os.path.join(DATA_DIR, 'image_labels_train.csv')
-TEST_CSV_PATH = os.path.join(DATA_DIR, 'image_labels_test.csv')
+TRAIN_IMG_DIR = "vindxr/images"
+TEST_IMG_DIR = "vindxr/test"
+
+TRAIN_CSV_PATH = os.path.join(DATA_DIR, ANNOT_DIR, 'image_labels_train.csv')
+TEST_CSV_PATH = os.path.join(DATA_DIR, ANNOT_DIR, 'image_labels_test.csv')
 TRAIN_IMAGE_DIR = os.path.join(DATA_DIR, TRAIN_IMG_DIR)
 TEST_IMAGE_DIR = os.path.join(DATA_DIR, TEST_IMG_DIR)
 
-# 3. Name for the output pickle file
-OUTPUT_PKL_PATH = 'vindr_train_data.pkl'
+OUTPUT_TRAIN_PKL_PATH = os.path.join(DATA_DIR, 'preprocessed', 'train.pkl')
+OUTPUT_TEST_PKL_PATH = os.path.join(DATA_DIR, 'preprocessed', 'val.pkl')
 
-# --- Define Labels based on your dataset description ---
-
-# The 22 local labels will be our CONCEPTS
-# NOTE: Make sure these names EXACTLY match the column names in your CSV
+# --- Define Labels ---
 CONCEPT_LABELS = [
     'Aortic enlargement', 'Atelectasis', 'Calcification', 'Cardiomegaly', 
     'Clavicle fracture', 'Consolidation', 'Edema', 'Emphysema', 
@@ -30,52 +27,53 @@ CONCEPT_LABELS = [
     'Pulmonary fibrosis', 'Rib fracture', 'Other lesion'
 ]
 
-# The 6 global labels will be our final TARGET CLASSES
-# This CBM setup will predict these high-level diseases
 CLASS_LABELS = [
     'COPD', 'Lung tumor', 'Pneumonia', 'Tuberculosis', 
     'Other diseases', 'No finding'
 ]
 
-# --- Main Script ---
+# --- Function to map multi-label to single class ---
+def multi_hot_to_int_class(row, class_labels):
+    for idx, label in enumerate(class_labels):
+        if row[label] == 1:
+            return idx
+    return class_labels.index('No finding')
 
-print("Loading CSV data...")
-df = pd.read_csv(TRAIN_CSV_PATH)
+# --- Function to process CSV to CBM-style pickle ---
+def process_csv(csv_path, img_dir, concept_labels, class_labels, is_train=True):
+    df = pd.read_csv(csv_path)
+    aggregated_df = df.groupby('image_id').max()
+    data_for_pickle = []
 
-print("Aggregating labels for each unique image_id...")
-# Group by image_id and take the maximum value for each label column.
-# This effectively creates a union of all findings reported by different radiologists.
-# If any rad saw 'Cardiomegaly' (value=1), the aggregated value will be 1.
-aggregated_df = df.groupby('image_id').max()
+    for image_id, row in tqdm(aggregated_df.iterrows(), total=len(aggregated_df)):
+        # Use relative path like 'vindxr/images/filename.dicom' or 'vindxr/test/filename.dicom'
+        if is_train:
+            relative_path = f"vindxr/images/{image_id}.dicom"
+        else:
+            relative_path = f"vindxr/test/{image_id}.dicom"
 
-# The CBM's CUBDataset expects a list of dictionaries. Let's build it.
-data_for_pickle = []
+        attribute_label = row[concept_labels].values.tolist()
+        class_label = multi_hot_to_int_class(row, class_labels)
+        data_for_pickle.append({
+            'id': image_id,
+            'img_path': relative_path,
+            'class_label': class_label,
+            'attribute_label': attribute_label,
+        })
+    return data_for_pickle
 
-print(f"Processing {len(aggregated_df)} unique images...")
-for image_id, row in tqdm(aggregated_df.iterrows(), total=len(aggregated_df)):
-    # Construct the full path to the image file
-    # IMPORTANT: Adjust the extension if your files are not '.dicom'
-    img_path = os.path.join(TRAIN_IMAGE_DIR, f"{image_id}.dicom")
+# --- Process train data ---
+print("Processing train data...")
+train_data = process_csv(TRAIN_CSV_PATH, TRAIN_IMG_DIR, CONCEPT_LABELS, CLASS_LABELS, is_train=True)
+with open(OUTPUT_TRAIN_PKL_PATH, 'wb') as f:
+    pickle.dump(train_data, f)
+print(f"Saved train pickle to {OUTPUT_TRAIN_PKL_PATH}")
 
-    # Extract the concept vector (local labels) in the correct order
-    attribute_label = row[CONCEPT_LABELS].values.tolist()
-    
-    # Extract the class vector (global labels)
-    # NOTE: The original CBM code expects a single integer for the class.
-    # Here, we save a multi-label vector. This will require a small change 
-    # in the model's loss function later (from CrossEntropy to BCEWithLogitsLoss).
-    class_label = row[CLASS_LABELS].values.tolist()
+# --- Process test data ---
+print("Processing test data...")
+test_data = process_csv(TEST_CSV_PATH, TEST_IMG_DIR, CONCEPT_LABELS, CLASS_LABELS, is_train=False)
+with open(OUTPUT_TEST_PKL_PATH, 'wb') as f:
+    pickle.dump(test_data, f)
+print(f"Saved test pickle to {OUTPUT_TEST_PKL_PATH}")
 
-    # Create the dictionary for this image
-    image_data = {
-        'img_path': img_path,
-        'attribute_label': attribute_label,
-        'class_label': class_label
-    }
-    data_for_pickle.append(image_data)
-
-print(f"\nSaving processed data to {OUTPUT_PKL_PATH}...")
-with open(OUTPUT_PKL_PATH, 'wb') as f:
-    pickle.dump(data_for_pickle, f)
-
-print("Done! Your pickle file is ready.")
+print("Data preprocessing complete!")

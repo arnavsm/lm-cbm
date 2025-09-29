@@ -1,3 +1,18 @@
-seed=$1 
+#!/bin/bash
+# Run CBM training for VinDr-CXR dataset
 
-python med-exp/vindxr/train_cbm.py -dataset vindxr --encoder_model inceptionv3 --pretrained -epochs 25 -num_attributes 22 -num_classes 6 -seed $seed --attr_loss_weight 0.1 --optimizer adam --scheduler_step 100 -lr 0.005
+SEED=42
+
+python3 ConceptBottleneck/train_cbm.py \
+  -dataset vindxr \
+  -model_type joint \
+  -num_attributes 22 \
+  -num_classes 6 \
+  -seed $SEED \
+  -epochs 25 \
+  -lr 0.01 \
+  --encoder_model inceptionv3 \
+  --optimizer adam \
+  --attr_loss_weight 1.0 \
+  --weight_decay 0.0004 \
+  --pretrained

@@ -314,17 +314,21 @@ def train(model, args):
     logger.write('train data path: %s\n' % train_data_path)
 
     resize = args.encoder_model=='inceptionv3' or 'dsprites' in args.data_dir or 'CUB' in args.data_dir or 'coco' in args.data_dir
+    if 'arnav' not in args.data_dir:
+        path_transform = None
+    else:
+        path_transform = "med"
 
     if args.ckpt and args.ckpt!='0': #retraining
         print("Retraining!!!")
         train_loader = load_data([train_data_path, val_data_path], args.use_attr, args.no_img, args.batch_size, args.uncertain_labels, image_dir=args.image_dir, \
-                                 n_class_attr=args.n_class_attr, resampling=args.resampling,experiment_name=args.experiment_name,resize=resize,one_batch=args.one_batch,concept_restriction=args.concept_restriction)
+                                 n_class_attr=args.n_class_attr, resampling=args.resampling,experiment_name=args.experiment_name,resize=resize,one_batch=args.one_batch,concept_restriction=args.concept_restriction, path_transform=path_transform)
         val_loader = None
     else:        
         train_loader = load_data([train_data_path], args.use_attr, args.no_img, args.batch_size, args.uncertain_labels, image_dir=args.image_dir, \
-                                 n_class_attr=args.n_class_attr, resampling=args.resampling,experiment_name=args.experiment_name,resize=resize,one_batch=args.one_batch,concept_restriction=args.concept_restriction)
+                                 n_class_attr=args.n_class_attr, resampling=args.resampling,experiment_name=args.experiment_name,resize=resize,one_batch=args.one_batch,concept_restriction=args.concept_restriction, path_transform=path_transform)
         val_loader = load_data([val_data_path], args.use_attr, args.no_img, args.batch_size, args.uncertain_labels, image_dir=args.image_dir, \
-                                 n_class_attr=args.n_class_attr, resampling=args.resampling,experiment_name=args.experiment_name,resize=resize,one_batch=args.one_batch)
+                                 n_class_attr=args.n_class_attr, resampling=args.resampling,experiment_name=args.experiment_name,resize=resize,one_batch=args.one_batch, path_transform=path_transform)
 
 
     if args.optimizer == 'Adam':
