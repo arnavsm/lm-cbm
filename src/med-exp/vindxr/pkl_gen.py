@@ -14,6 +14,9 @@ TEST_CSV_PATH = os.path.join(DATA_DIR, ANNOT_DIR, 'image_labels_test.csv')
 TRAIN_IMAGE_DIR = os.path.join(DATA_DIR, TRAIN_IMG_DIR)
 TEST_IMAGE_DIR = os.path.join(DATA_DIR, TEST_IMG_DIR)
 
+BACKUP_TRAIN_PKL_PATH = os.path.join(DATA_DIR, 'preprocessed', 'train_full.pkl')
+BACKUP_TEST_PKL_PATH = os.path.join(DATA_DIR, 'preprocessed', 'val_full.pkl')
+
 OUTPUT_TRAIN_PKL_PATH = os.path.join(DATA_DIR, 'preprocessed', 'train.pkl')
 OUTPUT_TEST_PKL_PATH = os.path.join(DATA_DIR, 'preprocessed', 'val.pkl')
 
@@ -65,15 +68,63 @@ def process_csv(csv_path, img_dir, concept_labels, class_labels, is_train=True):
 # --- Process train data ---
 print("Processing train data...")
 train_data = process_csv(TRAIN_CSV_PATH, TRAIN_IMG_DIR, CONCEPT_LABELS, CLASS_LABELS, is_train=True)
-with open(OUTPUT_TRAIN_PKL_PATH, 'wb') as f:
+with open(BACKUP_TRAIN_PKL_PATH, 'wb') as f:
     pickle.dump(train_data, f)
-print(f"Saved train pickle to {OUTPUT_TRAIN_PKL_PATH}")
+print(f"Saved backup full train pickle to {BACKUP_TRAIN_PKL_PATH}")
 
 # --- Process test data ---
 print("Processing test data...")
 test_data = process_csv(TEST_CSV_PATH, TEST_IMG_DIR, CONCEPT_LABELS, CLASS_LABELS, is_train=False)
-with open(OUTPUT_TEST_PKL_PATH, 'wb') as f:
+with open(BACKUP_TEST_PKL_PATH, 'wb') as f:
     pickle.dump(test_data, f)
-print(f"Saved test pickle to {OUTPUT_TEST_PKL_PATH}")
+print(f"Saved backup full test pickle to {BACKUP_TEST_PKL_PATH}\n")
 
-print("Data preprocessing complete!")
+def filter_existing(data, base_dir):
+    filtered_data = []
+    missing_files = []
+    for item in data:
+        img_path = os.path.join("/DATA/arnav", item['img_path'])
+        if os.path.exists(img_path):
+            filtered_data.append(item)
+        else:
+            missing_files.append(item['img_path'])
+    return filtered_data, missing_files
+
+train_data_clean, missing_train = filter_existing(train_data, TRAIN_IMAGE_DIR)
+test_data_clean, missing_test = filter_existing(test_data, TEST_IMAGE_DIR)
+
+print("Missing train images:", missing_train)
+print("Missing test images:", missing_test)
+
+# --- Save cleaned pickle files ---
+with open(OUTPUT_TRAIN_PKL_PATH, 'wb') as f:
+    pickle.dump(train_data_clean, f)
+with open(OUTPUT_TEST_PKL_PATH, 'wb') as f:
+    pickle.dump(test_data_clean, f)
+
+print(f"\nSaved cleaned train pickle to {OUTPUT_TRAIN_PKL_PATH}")
+print(f"Saved cleaned test pickle to {OUTPUT_TEST_PKL_PATH}")
+print("\nData preprocessing complete with missing files filtered!")
+
+# Inspection
+print(f"\nInspection:\n")
+
+train_pkl_path = "/DATA/arnav/vindxr/preprocessed/train.pkl"
+with open(train_pkl_path, "rb") as f:
+    train_data = pickle.load(f)
+
+print(f"Loaded training data from: {train_pkl_path}")
+print(f"Number of training instances: {len(train_data)}")
+print("Sample training instance (first item):")
+print(train_data[0])
+print("-" * 50)  # Separator for clarity
+
+test_pkl_path = "/DATA/arnav/vindxr/preprocessed/val.pkl"
+with open(test_pkl_path, "rb") as f:
+    test_data = pickle.load(f)
+
+print(f"Loaded validation data from: {test_pkl_path}")
+print(f"Number of validation instances: {len(test_data)}")
+print("Sample validation instance (first item):")
+print(test_data[0])
+print("-" * 50)

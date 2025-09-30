@@ -70,17 +70,20 @@ class CUBDataset(Dataset):
             import pydicom
             dicom_data = pydicom.dcmread(img_path)
             pixel_array = dicom_data.pixel_array.astype(np.float32)
-            # normalize to 0–255
+
+            if dicom_data.PhotometricInterpretation == "MONOCHROME1":
+                pixel_array = pixel_array.max() - pixel_array
+
             pixel_array -= pixel_array.min()
             if pixel_array.max() > 0:
                 pixel_array /= pixel_array.max()
             pixel_array *= 255.0
             pixel_array = pixel_array.astype(np.uint8)
-            # convert to RGB PIL.Image
+
             img = Image.fromarray(pixel_array).convert("RGB")
         else:
             img = Image.open(img_path).convert("RGB")
-                
+                        
         class_label = img_data['class_label']
         if self.transform:
             img = self.transform(img)
