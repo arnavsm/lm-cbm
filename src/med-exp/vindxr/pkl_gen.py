@@ -6,7 +6,7 @@ from tqdm import tqdm
 # --- Configuration ---
 DATA_DIR = "/DATA/arnav/vindxr"
 ANNOT_DIR = "annotations"
-TRAIN_IMG_DIR = "vindxr/images"
+TRAIN_IMG_DIR = "vindxr/train"
 TEST_IMG_DIR = "vindxr/test"
 
 TRAIN_CSV_PATH = os.path.join(DATA_DIR, ANNOT_DIR, 'image_labels_train.csv')

@@ -6,7 +6,7 @@ from PIL import Image
 
 # --- Paths ---
 CLEAN_PKL = "/DATA/arnav/vindxr/preprocessed/train.pkl"  # your cleaned pickle
-OUTPUT_DIR = "/DATA/arnav/vindxr/sample/sample_png"             # directory to save PNG
+OUTPUT_DIR = "/DATA/arnav/vindxr/sample_png"             # directory to save PNG
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 

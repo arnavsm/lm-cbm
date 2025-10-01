@@ -832,3 +832,79 @@ def delete_same_dict(parameters,folder_name):
             os.remove("{}/{}.json".format(folder_name,file_name))
         except:
             print("File {} doesn't exist".format(file_name))
+
+import os
+import pickle
+from src.images import load_data  # your CBM load_data function
+
+dataset_directory = "/DATA/arnav/vindxr"  # base directory for VindrX
+
+def get_data_vindxr(train_pkl, val_pkl, encoder_model="inceptionv3", batch_size=64, get_label_free=False):
+    """
+    Load VindrX dataset in a format compatible with Concept Bottleneck experiments.
+
+    Arguments:
+        train_pkl: List of dicts loaded from train.pkl
+        val_pkl: List of dicts loaded from val.pkl
+        encoder_model: String, encoder model for resizing ("inceptionv3" or other)
+        batch_size: Batch size for PyTorch loaders
+        get_label_free: If True, ignores labels
+
+    Returns:
+        train_loader, val_loader, test_loader (PyTorch DataLoaders)
+    """
+
+    use_attr = True
+    no_img = False
+    uncertain_labels = False
+    image_dir = "vindxr/train"
+    test_image_dir = "vindxr/test"
+    num_class_attr = 2
+    resampling = False
+    resize = "inceptionv3" in encoder_model
+
+    # Construct paths for pickles
+    train_data_path = os.path.join(dataset_directory, "preprocessed", "train.pkl")
+    val_data_path = os.path.join(dataset_directory, "preprocessed", "val.pkl")
+    test_data_path = os.path.join(dataset_directory, "preprocessed", "val.pkl")  # use val.pkl for test if needed
+
+    train_loader = load_data([train_data_path],
+                             use_attr=use_attr,
+                             no_img=no_img,
+                             batch_size=batch_size,
+                             uncertain_labels=uncertain_labels,
+                             image_dir=image_dir,
+                             n_class_attr=num_class_attr,
+                             resampling=resampling,
+                             path_transform=lambda path: os.path.join(dataset_directory, path),
+                             is_training=True,
+                             resize=resize,
+                             get_label_free=get_label_free)
+
+    val_loader = load_data([val_data_path],
+                           use_attr=use_attr,
+                           no_img=no_img,
+                           batch_size=batch_size,
+                           uncertain_labels=uncertain_labels,
+                           image_dir=image_dir,
+                           n_class_attr=num_class_attr,
+                           resampling=resampling,
+                           path_transform=lambda path: os.path.join(dataset_directory, path),
+                           is_training=False,
+                           resize=resize,
+                           get_label_free=get_label_free)
+
+    test_loader = load_data([test_data_path],
+                            use_attr=use_attr,
+                            no_img=no_img,
+                            batch_size=batch_size,
+                            uncertain_labels=uncertain_labels,
+                            image_dir=test_image_dir,
+                            n_class_attr=num_class_attr,
+                            resampling=resampling,
+                            path_transform=lambda path: os.path.join(dataset_directory, path),
+                            is_training=False,
+                            resize=resize,
+                            get_label_free=get_label_free)
+
+    return train_loader, val_loader, test_loader

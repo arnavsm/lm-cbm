@@ -65,24 +65,8 @@ class CUBDataset(Dataset):
         img_data = self.data[idx]
         img_path = img_data['img_path']
         img_path = self.path_transform(img_path)
-        
-        if img_path.lower().endswith(".dicom") or img_path.lower().endswith(".dcm"):
-            import pydicom
-            dicom_data = pydicom.dcmread(img_path)
-            pixel_array = dicom_data.pixel_array.astype(np.float32)
-
-            if dicom_data.PhotometricInterpretation == "MONOCHROME1":
-                pixel_array = pixel_array.max() - pixel_array
-
-            pixel_array -= pixel_array.min()
-            if pixel_array.max() > 0:
-                pixel_array /= pixel_array.max()
-            pixel_array *= 255.0
-            pixel_array = pixel_array.astype(np.uint8)
-
-            img = Image.fromarray(pixel_array).convert("RGB")
-        else:
-            img = Image.open(img_path).convert("RGB")
+    
+        img = Image.open(img_path).convert("RGB") # changes back
                         
         class_label = img_data['class_label']
         if self.transform:
