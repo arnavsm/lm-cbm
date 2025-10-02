@@ -1,16 +1,22 @@
 import pickle
 
-# pkl_path = "/DATA/arnav/vindxr/preprocessed/val.pkl"
-# with open(pkl_path, "rb") as f:
-#     data = pickle.load(f)
 
-# print("Number of instances in test:", len(data))
 
-# train_pkl_path = "/DATA/arnav/vindxr/preprocessed/train.pkl"
-# with open(train_pkl_path, "rb") as f:
-#     train_data = pickle.load(f)
-# print(train_data[0])
-# print("Number of instances in train:", len(train_data))
+pkl_path = "/DATA/arnav/vindxr/preprocessed/val.pkl"
+with open(pkl_path, "rb") as f:
+    data = pickle.load(f)
+print(data[0])
+
+print("Number of instances in test:", len(data))
+
+train_pkl_path = "/DATA/arnav/vindxr/preprocessed/train.pkl"
+with open(train_pkl_path, "rb") as f:
+    train_data = pickle.load(f)
+print(train_data[0])
+print("Number of instances in train:", len(train_data))
+
+
+
 
 
 # concepts = pickle.load(open("datasets/coco/preprocessed/concepts.pkl","rb"))
@@ -55,29 +61,107 @@ import pickle
 # for cid in concepts[:5]:
 #     print(f"{cid} -> {category_id_to_name.get(cid, 'UNKNOWN')}")
 
-import pickle
-import os
 
-BBOX_PKL_PATH = "/DATA/arnav/vindxr/preprocessed/bboxes.pkl"
 
-# Load the pickle
-with open(BBOX_PKL_PATH, "rb") as f:
-    bboxes = pickle.load(f)
 
-# Total images with bounding boxes
-print(f"Total images with bounding boxes: {len(bboxes)}\n")
 
-# Inspect one image
-example_image_id = list(bboxes.keys())[0]
-print(f"Example image ID: {example_image_id}")
-print("Concepts with bounding boxes in this image:")
-for concept, boxes in bboxes[example_image_id].items():
-    print(f"  {concept}: {boxes}")
+# import pickle
+# import os
 
-# Optionally, inspect first 5 images
-print("\nFirst 5 images summary:")
-for img_id in list(bboxes.keys())[:5]:
-    print(f"{img_id}:")
-    for concept, boxes in bboxes[img_id].items():
-        print(f"  {concept}: {boxes}")
-    print("-"*30)
+# BBOX_PKL_PATH = "/DATA/arnav/vindxr/preprocessed/bboxes.pkl"
+
+# # Load the pickle
+# with open(BBOX_PKL_PATH, "rb") as f:
+#     bboxes = pickle.load(f)
+
+# # Total images with bounding boxes
+# print(f"Total images with bounding boxes: {len(bboxes)}\n")
+
+# # Inspect one image
+# example_image_id = list(bboxes.keys())[0]
+# print(f"Example image ID: {example_image_id}")
+# print("Concepts with bounding boxes in this image:")
+# for concept, boxes in bboxes[example_image_id].items():
+#     print(f"  {concept}: {boxes}")
+
+# # Optionally, inspect first 5 images
+# print("\nFirst 5 images summary:")
+# for img_id in list(bboxes.keys())[:5]:
+#     print(f"{img_id}:")
+#     for concept, boxes in bboxes[img_id].items():
+#         print(f"  {concept}: {boxes}")
+#     print("-"*30)
+
+
+
+# import os
+# import shutil
+
+# # --- Paths ---
+# DATA_DIR = "/DATA/arnav/vindxr"
+# TEST_DIR = os.path.join(DATA_DIR, "test")   # original test DICOMs
+# SAMPLE_DIR = os.path.join(DATA_DIR, "sample")
+# os.makedirs(SAMPLE_DIR, exist_ok=True)
+
+# # List of failed DICOMs from your conversion logs
+# failed_dicoms = [
+#     "11ccd9217ba74bcc1021e91024591ba3.dicom",
+#     "1205221385629d1199a6ed82fff7c18f.dicom"
+# ]
+
+# # Move failed files to sample/
+# for f in failed_dicoms:
+#     src_path = os.path.join(TEST_DIR, f)
+#     dst_path = os.path.join(SAMPLE_DIR, f)
+#     if os.path.exists(dst_path):
+#         shutil.move(dst_path, src_path)
+#         print(f"Moved {f} -> sample/")
+#     else:
+#         print(f"{f} not found in test folder")
+
+# import os
+# import shutil
+
+# DATA_DIR = "/DATA/arnav/vindxr"
+# TEST_DIR = os.path.join(DATA_DIR, "test")     # original DICOM folder
+# SAMPLE_DIR = os.path.join(DATA_DIR, "sample") # where they currently are
+
+# failed_dicoms = [
+#     "11ccd9217ba74bcc1021e91024591ba3.dicom",
+#     "1205221385629d1199a6ed82fff7c18f.dicom"
+# ]
+
+# for f in failed_dicoms:
+#     src_path = os.path.join(SAMPLE_DIR, f)  # currently in sample/
+#     dst_path = os.path.join(TEST_DIR, f)    # move back to test/
+#     if os.path.exists(src_path):
+#         shutil.move(src_path, dst_path)
+#         print(f"Moved {f} -> test/")
+#     else:
+#         print(f"{f} not found in sample folder")
+
+# import os
+# import shutil
+
+# # --- Paths ---
+# DATA_DIR = "/DATA/arnav/vindxr"
+# IMG_DIR = os.path.join(DATA_DIR, "images")   # PNGs
+# SAMPLE_DIR = os.path.join(DATA_DIR, "sample")
+# os.makedirs(SAMPLE_DIR, exist_ok=True)
+
+# # List of failed DICOMs (from conversion)
+# failed_dicoms = [
+#     "11ccd9217ba74bcc1021e91024591ba3.dicom",
+#     "1205221385629d1199a6ed82fff7c18f.dicom"
+# ]
+
+# # Copy corresponding PNGs to sample/
+# for dicom_file in failed_dicoms:
+#     png_file = dicom_file.replace(".dicom", ".png")
+#     src_path = os.path.join(IMG_DIR, png_file)
+#     dst_path = os.path.join(SAMPLE_DIR, png_file)
+#     if os.path.exists(src_path):
+#         shutil.copy(src_path, dst_path)
+#         print(f"Copied {png_file} -> sample/")
+#     else:
+#         print(f"{png_file} not found in images folder")

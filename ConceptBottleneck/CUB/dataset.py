@@ -66,7 +66,12 @@ class CUBDataset(Dataset):
         img_path = img_data['img_path']
         img_path = self.path_transform(img_path)
     
-        img = Image.open(img_path).convert("RGB") # changes back
+        try:
+            img = Image.open(img_path).convert("RGB")
+        except Exception as e:
+            # Log and replace with a blank image so pipeline continues
+            print(f"Warning: failed to load {img_path}: {e}")
+            img = Image.fromarray(np.zeros((512, 512, 3), dtype=np.uint8))
                         
         class_label = img_data['class_label']
         if self.transform:
