@@ -27,6 +27,7 @@ datasets/*/*.png
 
 models/coco/*
 models/CUB/*
+models/vindxr/**/*.pth
 
 misc/build
 misc/cem
