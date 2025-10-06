@@ -38,6 +38,7 @@ model_type = "joint"  # options: joint, cem, probcbm
 train_variation = "none"
 
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
+print(f"{device}")
 
 # -------------------------------
 # Concept Labels (VindrX)
@@ -56,13 +57,15 @@ relevant_concepts = CONCEPT_LABELS
 
 # -------------------------------
 # Load Data
-# -------------------------------
+# -------------------------------  # your CBM load_data function
+
+
 logging.info("Loading VindrX data...")
-train_loader, val_loader, test_loader = get_data_vindxr(encoder_model=encoder_model)
 
 train_pkl = pickle.load(open("/DATA/arnav/vindxr/preprocessed/train.pkl","rb"))
 val_pkl   = pickle.load(open("/DATA/arnav/vindxr/preprocessed/val.pkl","rb"))
 test_pkl  = pickle.load(open("/DATA/arnav/vindxr/preprocessed/val.pkl","rb"))  # if no separate test.pkl
+train_loader, val_loader, test_loader = get_data_vindxr(train_pkl=train_pkl, val_pkl=val_pkl, encoder_model=encoder_model)
 
 # -------------------------------
 # Load Bounding Boxes
@@ -90,7 +93,7 @@ else:
         'encoder_model': encoder_model,
         'debugging': False,
         'epochs': 25,
-        'lr': 0.005,
+        'lr': 0.01,
         'train_variation': train_variation,
         'model_type': model_type,
     }

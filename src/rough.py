@@ -2,7 +2,7 @@ import pickle
 
 
 
-pkl_path = "/DATA/arnav/vindxr/preprocessed/val.pkl"
+pkl_path = "/DATA/arnav/vindxr/preprocessed/bboxe.pkl"
 with open(pkl_path, "rb") as f:
     data = pickle.load(f)
 print(data[0])
