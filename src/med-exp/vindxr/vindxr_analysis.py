@@ -58,7 +58,7 @@ relevant_concepts = CONCEPT_LABELS
 # -------------------------------
 # Load Data
 # -------------------------------  # your CBM load_data function
-
+dataset_directory = "/DATA/arnav"
 
 logging.info("Loading VindrX data...")
 
@@ -171,7 +171,7 @@ for main_part, mask_part in tqdm(valid_pairs, desc="Main Part Loop"):
 
     test_images, test_y, _ = unroll_data(subset_loader)
     masked_dataset = [mask_bbox(test_images[i],
-                                [get_new_x_y(locations_by_image[test_pkl[idx]['id']][mask_part][k], idx, test_pkl)
+                                [get_new_x_y_vindxr(locations_by_image[test_pkl[idx]['id']][mask_part][k], idx, test_pkl, dataset_directory=dataset_directory)
                                  for k in range(len(locations_by_image[test_pkl[idx]['id']][mask_part]))])
                       for i, idx in enumerate(data_points)]
     masked_dataset = torch.stack(masked_dataset)

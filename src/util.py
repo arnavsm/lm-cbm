@@ -17,9 +17,9 @@ import glob
 import json 
 import os
 
-dataset_directory = os.path.join(os.getcwd(), "datasets")
+# dataset_directory = os.path.join(os.getcwd(), "datasets")
 
-def new_metadata(dataset,split,unknown=False):
+def new_metadata(dataset,split,dataset_directory, unknown=False):
     """Create a new metadata file based on the dataset, split
     
     Arguments:
@@ -160,7 +160,7 @@ def plot_integrated_gradients(model,model_function,concept_num,x,input_num,pkl_l
     output_one_color = output[0]+output[1]+output[2]
     return output_one_color 
     
-def plot_gradcam(model,model_function,concept_num,x,input_num,pkl_list, plot=True):
+def plot_gradcam(model,model_function,concept_num,x,input_num,pkl_list, dataset_directory, plot=True):
     """Plot a Saliency Map for Integrated Gradients
     
     Arguments:
@@ -270,7 +270,7 @@ def add_gaussian_noise(image, std_dev=25):
 
     return noisy_image
 
-def get_data(num_objects,encoder_model="small3",dataset_name="",get_label_free=False):
+def get_data(num_objects,dataset_directory, encoder_model="small3",dataset_name="",get_label_free=False):
     """Load the Synthetic Dataset for a given number of objects
 
     Arguments:
@@ -309,7 +309,7 @@ def get_data(num_objects,encoder_model="small3",dataset_name="",get_label_free=F
 
     return train_loader, val_loader, test_loader, train_pkl, val_pkl, test_pkl
 
-def get_data_by_name(dataset_name):
+def get_data_by_name(dataset_name, dataset_directory):
     """Load a dataset by name
 
     Arguments:
@@ -541,6 +541,7 @@ def get_image_dimensions(image_path):
         with Image.open(image_path) as img:
             width, height = img.size
             return width, height
+        print(width, height)
     except Exception as e:
         print("Error:", e)
         return None
@@ -585,7 +586,7 @@ def convert_point_center_crop(x,y,width,height,new_width=224,new_height=224):
     return int(x_prime), int(y_prime)
 
 
-def get_part_location(data_point, attribute_num, locations_by_image, val_pkl):
+def get_part_location(data_point, attribute_num, locations_by_image, val_pkl, dataset_directory):
     """Get the new location of a body part for a specific CUB image
 
     Arguments:
@@ -603,7 +604,7 @@ def get_part_location(data_point, attribute_num, locations_by_image, val_pkl):
 
     return new_point
 
-def get_part_location_center_crop(data_point, attribute_num, locations_by_image, val_pkl):
+def get_part_location_center_crop(data_point, attribute_num, locations_by_image, val_pkl, dataset_directory):
     """Get the new location of a body part for a specific CUB image
 
     Arguments:
@@ -622,7 +623,7 @@ def get_part_location_center_crop(data_point, attribute_num, locations_by_image,
     return new_point
 
 
-def get_new_x_y(bbox,idx,val_pkl):
+def get_new_x_y(bbox,idx,val_pkl, dataset_directory):
     """Get the new bounding box for an image in the Coco dataset
         Scale it using the 299x299 images used for InceptionV3
 
@@ -639,7 +640,7 @@ def get_new_x_y(bbox,idx,val_pkl):
     width, height = get_image_dimensions(dataset_directory+"/"+ val_pkl[idx]['img_path'])
     x,y = bbox[0],bbox[1]
     new_x,new_y = convert_point(x,y,width,height)
-    new_width,new_height = round(299*bbox[2]/width), round(229*bbox[3]/height)
+    new_width,new_height = round(299*bbox[2]/width), round(299*bbox[3]/height)
 
     return [new_x,new_y,new_width,new_height]
 
@@ -900,3 +901,45 @@ def get_data_vindxr(train_pkl, val_pkl, encoder_model="inceptionv3", batch_size=
                             get_label_free=get_label_free)
 
     return train_loader, val_loader, test_loader
+
+
+def get_new_x_y_vindxr(bbox, idx, val_pkl, dataset_directory, target_size=299):
+    """
+    Get the new bounding box for an image in the VindrX dataset
+    Scale it using the 299x299 images used for InceptionV3.
+
+    Arguments:
+        bbox: Array with [x_min, y_min, x_max, y_max]
+        idx: Which idx in val_pkl we're looking at
+        val_pkl: Pickle file with all the image metadata
+        dataset_directory: Base directory containing images
+        target_size: Size to which image is resized (default 299)
+
+    Returns:
+        New bounding box of the form [x, y, width, height] in resized image
+    """
+    # Get original image size
+    width, height = get_image_dimensions(os.path.join(dataset_directory, val_pkl[idx]['img_path']))
+    if width is None or height is None:
+        raise ValueError(f"Could not read image dimensions for {val_pkl[idx]['img_path']}")
+
+    # Original bbox coordinates
+    x_min, y_min, x_max, y_max = bbox
+    w = x_max - x_min
+    h = y_max - y_min
+
+    # Scale coordinates
+    new_x = int(round(x_min * target_size / width))
+    new_y = int(round(y_min * target_size / height))
+    new_w = int(round(w * target_size / width))
+    new_h = int(round(h * target_size / height))
+
+    # Clamp to image bounds
+    new_x = max(0, min(new_x, target_size - 1))
+    new_y = max(0, min(new_y, target_size - 1))
+    if new_x + new_w > target_size:
+        new_w = target_size - new_x
+    if new_y + new_h > target_size:
+        new_h = target_size - new_y
+
+    return [new_x, new_y, new_w, new_h]
