@@ -155,7 +155,8 @@ def main(args):
         cmd1 = (
             f"python3 ConceptBottleneck/experiments.py cub Independent_CtoY --seed {seed} -log_dir {log_folder}/bottleneck "
             f"-e {epochs} -use_attr -optimizer {optimizer} -data_dir {dataset_folder}/{dataset}/preprocessed "
-            f"-n_attributes {num_attributes} -no_img -b 64 -weight_decay 0.00005 -lr 0.01 -scheduler_step 100 "
+            f"-n_attributes {num_attributes} -no_img -b 64 -weight_decay 0.00005 -lr 0.01 "
+            f"-scheduler {scheduler} -scheduler_step {scheduler_step} "
             f"-num_classes {num_classes} -encoder_model {encoder_model} "
             f"-expand_dim_encoder {expand_dim_encoder} -num_middle_encoder {num_middle_encoder} -mask_loss_weight {mask_loss_weight}"
         )
@@ -164,7 +165,7 @@ def main(args):
             f"-e {epochs} -optimizer {optimizer} -pretrained -use_aux -use_attr -weighted_loss multiple "
             f"-data_dir {dataset_folder}/{dataset}/preprocessed -n_attributes {num_attributes} -normalize_loss "
             f"-b 64 -weight_decay 0.00004 -lr 0.01 -encoder_model {encoder_model} -num_classes {num_classes} "
-            f"-scheduler_step 100 -bottleneck"
+            f"-scheduler {scheduler} -scheduler_step {scheduler_step} -bottleneck"
         )
         
         run_command(cmd2)
@@ -174,7 +175,8 @@ def main(args):
         cmd1 = (
             f"python3 ConceptBottleneck/experiments.py cub Independent_CtoY --seed {seed} -log_dir {log_folder}/bottleneck "
             f"-e {epochs} -use_attr -optimizer {optimizer} -data_dir {dataset_folder}/{dataset}/preprocessed "
-            f"-n_attributes {num_attributes} -no_img -b 64 -weight_decay 0.00005 -lr 0.01 -scheduler_step 100 "
+            f"-n_attributes {num_attributes} -no_img -b 64 -weight_decay 0.00005 -lr 0.01 "
+            f"-scheduler {scheduler} -scheduler_step {scheduler_step} "
             f"-num_classes {num_classes} -encoder_model {encoder_model} "
             f"-expand_dim_encoder {expand_dim_encoder} -num_middle_encoder {num_middle_encoder} -mask_loss_weight {mask_loss_weight}"
         )
@@ -183,11 +185,13 @@ def main(args):
 
     elif model_type == "sequential":
         cmd1 = (
-            f"python3 ConceptBottleneck/experiments.py cub Concept_XtoC --seed {seed} -ckpt 1 -log_dir {log_folder}/concept "
-            f"-e {epochs} -optimizer {optimizer} -pretrained -use_aux -use_attr -weighted_loss multiple "
-            f"-encoder_type {encoder_model} -data_dir {dataset_folder}/{dataset}/preprocessed "
+            f"python3 ConceptBottleneck/experiments.py cub Concept_XtoC --seed {seed} "
+            f"-ckpt 1 -log_dir {log_folder}/concept -e {epochs} -optimizer {optimizer} "
+            f"-pretrained -use_aux -use_attr -weighted_loss multiple "
+            f"-encoder_model {encoder_model} -data_dir {dataset_folder}/{dataset}/preprocessed "
             f"-n_attributes {num_attributes} -normalize_loss -b 64 -weight_decay 0.00004 -lr 0.01 "
-            f"-scheduler_step 100 -encoder_model {encoder_model} -num_classes {num_classes} -bottleneck"
+            f"-encoder_model {encoder_model} -num_classes {num_classes} "
+            f"-scheduler {scheduler} -scheduler_step {scheduler_step} -bottleneck"
         )
         cmd2 = (
             f"python3 CUB/generate_new_data.py ExtractConcepts "
@@ -199,11 +203,12 @@ def main(args):
             f"python3 ConceptBottleneck/experiments.py cub Sequential_CtoY --seed {seed} -log_dir {log_folder}/bottleneck "
             f"-e {epochs} -use_attr -optimizer {optimizer} -data_dir results/{dataset}/sequential/output "
             f"-n_attributes {num_attributes} -num_classes {num_classes} -no_img -b 64 -weight_decay 0.00005 "
-            f"-encoder_model {encoder_model} -lr 0.001 -scheduler_step 100"
+            f"-encoder_model {encoder_model} -lr 0.001 "
+            f"-scheduler {scheduler} -scheduler_step {scheduler_step}"
         )
-        subprocess.check_output([cmd1], shell=True,stderr=subprocess.STDOUT)
-        subprocess.check_output([cmd2], shell=True,stderr=subprocess.STDOUT)
-        subprocess.check_output([cmd3], shell=True,stderr=subprocess.STDOUT)
+        subprocess.check_output(cmd1, shell=True, stderr=subprocess.STDOUT)
+        subprocess.check_output(cmd2, shell=True, stderr=subprocess.STDOUT)
+        subprocess.check_output(cmd3, shell=True, stderr=subprocess.STDOUT)
 
     elif model_type == "joint":
         if pretrained: 
