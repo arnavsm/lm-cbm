@@ -17,3 +17,4 @@ New model best model at epoch 7
 Epoch [7]:	Train loss: 0.1096	Train accuracy: 86.0243	Train concept accuracy: 97.7815	Train concept auc: 0.9885	Val loss: 0.1634	Val acc: 75.0167	Val concept acc: 96.3718	Val concept auc: 0.8850	Best val epoch: 7
 New model best model at epoch 8
 Epoch [8]:	Train loss: 0.1015	Train accuracy: 86.3649	Train concept accuracy: 98.0691	Train concept auc: 0.9909	Val loss: 0.1666	Val acc: 75.2835	Val concept acc: 95.5501	Val concept auc: 0.8950	Best val epoch: 8
+Epoch [9]:	Train loss: 0.0938	Train accuracy: 86.4917	Train concept accuracy: 98.3215	Train concept auc: 0.9932	Val loss: 0.1649	Val acc: 74.8499	Val concept acc: 96.0898	Val concept auc: 0.8905	Best val epoch: 8
