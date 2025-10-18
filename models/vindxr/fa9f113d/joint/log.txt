@@ -1,0 +1,19 @@
+Namespace(dataset='cub', exp='Joint', seed=42, log_dir='models/vindxr/fa9f113d/joint', batch_size=32, epochs=25, save_step=1000, lr=0.01, weight_decay=0.0004, pretrained=True, use_residual=False, one_batch=False, freeze=False, use_aux=True, use_unknown=False, use_attr=True, attr_loss_weight=1.0, no_img=False, bottleneck=False, weighted_loss='multiple', uncertain_labels=False, n_attributes=22, expand_dim=0, n_class_attr=2, data_dir='/DATA/arnav/vindxr/preprocessed', image_dir='images', resampling=False, train_addition='', end2end=True, optimizer='adam', ckpt='0', scheduler_step=30, normalize_loss=True, use_relu=False, use_sigmoid=True, connect_CY=False, num_classes=6, encoder_model='inceptionv3', expand_dim_encoder=0, num_middle_encoder=0, mask_loss_weight=1.0, load_model='none', train_variation='none', scale_lr=5, scale_factor=1.5, adversarial_epsilon=0.01, adversarial_weight=0.25, scheduler='none', concept_restriction=None, three_class=False, experiment_name='CUB')
+[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+train data path: /DATA/arnav/vindxr/preprocessed/train.pkl
+New model best model at epoch 0
+Epoch [0]:	Train loss: 0.3243	Train accuracy: 63.2612	Train concept accuracy: 92.9062	Train concept auc: 0.8749	Val loss: 0.1700	Val acc: 68.3456	Val concept acc: 96.2460	Val concept auc: 0.8521	Best val epoch: 0
+Epoch [1]:	Train loss: 0.1966	Train accuracy: 70.0588	Train concept accuracy: 96.2161	Train concept auc: 0.9543	Val loss: 0.1631	Val acc: 68.3456	Val concept acc: 96.0913	Val concept auc: 0.8678	Best val epoch: 0
+New model best model at epoch 2
+Epoch [2]:	Train loss: 0.1703	Train accuracy: 73.0302	Train concept accuracy: 96.5575	Train concept auc: 0.9669	Val loss: 0.1621	Val acc: 71.7812	Val concept acc: 96.3430	Val concept auc: 0.8572	Best val epoch: 2
+New model best model at epoch 3
+Epoch [3]:	Train loss: 0.1515	Train accuracy: 81.4236	Train concept accuracy: 96.8231	Train concept auc: 0.9745	Val loss: 0.1585	Val acc: 73.2488	Val concept acc: 96.4734	Val concept auc: 0.8923	Best val epoch: 3
+New model best model at epoch 4
+Epoch [4]:	Train loss: 0.1393	Train accuracy: 84.3016	Train concept accuracy: 97.0732	Train concept auc: 0.9786	Val loss: 0.1494	Val acc: 74.2495	Val concept acc: 96.3597	Val concept auc: 0.9008	Best val epoch: 4
+New model best model at epoch 5
+Epoch [5]:	Train loss: 0.1277	Train accuracy: 85.3365	Train concept accuracy: 97.3230	Train concept auc: 0.9826	Val loss: 0.1613	Val acc: 74.7498	Val concept acc: 96.2536	Val concept auc: 0.8797	Best val epoch: 5
+Epoch [6]:	Train loss: 0.1178	Train accuracy: 85.7372	Train concept accuracy: 97.5603	Train concept auc: 0.9860	Val loss: 0.1656	Val acc: 74.3829	Val concept acc: 96.4021	Val concept auc: 0.8762	Best val epoch: 5
+New model best model at epoch 7
+Epoch [7]:	Train loss: 0.1096	Train accuracy: 86.0243	Train concept accuracy: 97.7815	Train concept auc: 0.9885	Val loss: 0.1634	Val acc: 75.0167	Val concept acc: 96.3718	Val concept auc: 0.8850	Best val epoch: 7
+New model best model at epoch 8
+Epoch [8]:	Train loss: 0.1015	Train accuracy: 86.3649	Train concept accuracy: 98.0691	Train concept auc: 0.9909	Val loss: 0.1666	Val acc: 75.2835	Val concept acc: 95.5501	Val concept auc: 0.8950	Best val epoch: 8
