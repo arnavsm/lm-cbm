@@ -110,11 +110,11 @@ elif model_type == "probcbm":
 # -------------------------------
 # Dataset Inspection Example
 # -------------------------------
-img_path = train_pkl[0]['img_path']
-image = Image.open("/DATA/arnav/" + img_path)
-plt.imshow(image)
-plt.title([relevant_concepts[i] for i,val in enumerate(train_pkl[0]['attribute_label']) if val==1])
-plt.show()
+# img_path = train_pkl[0]['img_path']
+# image = Image.open("/DATA/arnav/" + img_path)
+# plt.imshow(image)
+# plt.title([relevant_concepts[i] for i,val in enumerate(train_pkl[0]['attribute_label']) if val==1])
+# plt.show()
 
 # -------------------------------
 # Accuracy
@@ -151,7 +151,7 @@ with torch.no_grad():
     initial_predictions = np.row_stack(initial_predictions)
 
 results_by_part_mask = {}
-test_data_num = 100
+test_data_num = 100 # Change
 valid_pairs = [(i,j) for i in range(len(concepts)) for j in range(len(concepts))
                if len([k for k in range(len(test_pkl)) if test_pkl[k]['attribute_label'][i] == 1 and test_pkl[k]['attribute_label'][j] == 1]) > test_data_num]
 
@@ -161,6 +161,8 @@ for main_part, mask_part in tqdm(valid_pairs, desc="Main Part Loop"):
 
     valid_data_points = [k for k in range(len(test_pkl))
                          if test_pkl[k]['attribute_label'][main_part] == 1 and test_pkl[k]['attribute_label'][mask_part] == 1]
+    # valid_data_points = [k for k in range(len(test_pkl)) if test_pkl[k]['attribute_label'][main_part] == 1]
+    
     data_points = random.sample(valid_data_points, test_data_num)
 
     subset_loader = torch.utils.data.DataLoader(

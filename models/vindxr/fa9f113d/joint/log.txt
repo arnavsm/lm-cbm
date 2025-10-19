@@ -18,3 +18,22 @@ Epoch [7]:	Train loss: 0.1096	Train accuracy: 86.0243	Train concept accuracy: 97
 New model best model at epoch 8
 Epoch [8]:	Train loss: 0.1015	Train accuracy: 86.3649	Train concept accuracy: 98.0691	Train concept auc: 0.9909	Val loss: 0.1666	Val acc: 75.2835	Val concept acc: 95.5501	Val concept auc: 0.8950	Best val epoch: 8
 Epoch [9]:	Train loss: 0.0938	Train accuracy: 86.4917	Train concept accuracy: 98.3215	Train concept auc: 0.9932	Val loss: 0.1649	Val acc: 74.8499	Val concept acc: 96.0898	Val concept auc: 0.8905	Best val epoch: 8
+New model best model at epoch 10
+Epoch [10]:	Train loss: 0.0862	Train accuracy: 86.8523	Train concept accuracy: 98.5604	Train concept auc: 0.9948	Val loss: 0.1701	Val acc: 75.9506	Val concept acc: 95.6244	Val concept auc: 0.8961	Best val epoch: 10
+New model best model at epoch 11
+Epoch [11]:	Train loss: 0.0794	Train accuracy: 87.0459	Train concept accuracy: 98.8041	Train concept auc: 0.9960	Val loss: 0.1775	Val acc: 76.0841	Val concept acc: 95.4955	Val concept auc: 0.8943	Best val epoch: 11
+Epoch [12]:	Train loss: 0.0745	Train accuracy: 87.1461	Train concept accuracy: 98.9413	Train concept auc: 0.9968	Val loss: 0.1735	Val acc: 75.5170	Val concept acc: 96.1960	Val concept auc: 0.8758	Best val epoch: 11
+Epoch [13]:	Train loss: 0.0686	Train accuracy: 87.5401	Train concept accuracy: 99.1010	Train concept auc: 0.9976	Val loss: 0.1740	Val acc: 75.7839	Val concept acc: 96.0989	Val concept auc: 0.8731	Best val epoch: 11
+New model best model at epoch 14
+Epoch [14]:	Train loss: 0.0641	Train accuracy: 87.5200	Train concept accuracy: 99.2449	Train concept auc: 0.9983	Val loss: 0.1780	Val acc: 76.3176	Val concept acc: 95.7092	Val concept auc: 0.8795	Best val epoch: 14
+Epoch [15]:	Train loss: 0.0605	Train accuracy: 87.6669	Train concept accuracy: 99.3226	Train concept auc: 0.9987	Val loss: 0.1747	Val acc: 76.0841	Val concept acc: 96.0777	Val concept auc: 0.8772	Best val epoch: 14
+Epoch [16]:	Train loss: 0.0569	Train accuracy: 87.7805	Train concept accuracy: 99.4243	Train concept auc: 0.9989	Val loss: 0.1776	Val acc: 76.1841	Val concept acc: 96.2096	Val concept auc: 0.8704	Best val epoch: 14
+New model best model at epoch 17
+Epoch [17]:	Train loss: 0.0547	Train accuracy: 88.0676	Train concept accuracy: 99.4505	Train concept auc: 0.9991	Val loss: 0.1800	Val acc: 77.0847	Val concept acc: 96.0155	Val concept auc: 0.8722	Best val epoch: 17
+Epoch [18]:	Train loss: 0.0519	Train accuracy: 88.1277	Train concept accuracy: 99.5248	Train concept auc: 0.9993	Val loss: 0.1908	Val acc: 76.0841	Val concept acc: 96.1141	Val concept auc: 0.8462	Best val epoch: 17
+Epoch [19]:	Train loss: 0.0497	Train accuracy: 88.2879	Train concept accuracy: 99.5709	Train concept auc: 0.9995	Val loss: 0.1904	Val acc: 77.0847	Val concept acc: 96.0413	Val concept auc: 0.8590	Best val epoch: 17
+Epoch [20]:	Train loss: 0.0477	Train accuracy: 88.3614	Train concept accuracy: 99.6119	Train concept auc: 0.9996	Val loss: 0.1868	Val acc: 76.7512	Val concept acc: 95.9154	Val concept auc: 0.8667	Best val epoch: 17
+Epoch [21]:	Train loss: 0.0462	Train accuracy: 88.4549	Train concept accuracy: 99.6544	Train concept auc: 0.9996	Val loss: 0.1809	Val acc: 75.7839	Val concept acc: 96.2172	Val concept auc: 0.8541	Best val epoch: 17
+Epoch [22]:	Train loss: 0.0441	Train accuracy: 88.6953	Train concept accuracy: 99.6942	Train concept auc: 0.9997	Val loss: 0.1813	Val acc: 76.5844	Val concept acc: 96.1656	Val concept auc: 0.8599	Best val epoch: 17
+Epoch [23]:	Train loss: 0.0428	Train accuracy: 88.8288	Train concept accuracy: 99.7215	Train concept auc: 0.9998	Val loss: 0.1831	Val acc: 75.4169	Val concept acc: 96.4886	Val concept auc: 0.8270	Best val epoch: 17
+Epoch [24]:	Train loss: 0.0415	Train accuracy: 88.9223	Train concept accuracy: 99.7376	Train concept auc: 0.9998	Val loss: 0.1934	Val acc: 76.6177	Val concept acc: 95.7441	Val concept auc: 0.8678	Best val epoch: 17

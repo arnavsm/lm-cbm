@@ -1,4 +1,7 @@
 Training:
-Best Model at Epoch [22]:	Train loss: 0.0447	Train accuracy: 88.7553	Train concept accuracy: 99.6611	Train concept auc: 0.9996	Val loss: 0.1854	Val acc: 77.6851	Val concept acc: 95.7745	Val concept auc: 0.8709	Best val epoch: 22
+Independent Enc: d4940a5b
+Joint: fa9f113d
+Independent: 6717bd49
+Sequential:
 
 Locality Exp:
