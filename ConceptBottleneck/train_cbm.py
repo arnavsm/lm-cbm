@@ -206,9 +206,9 @@ def main(args):
             f"-encoder_model {encoder_model} -lr 0.001 "
             f"-scheduler {scheduler} -scheduler_step {scheduler_step}"
         )
-        subprocess.check_output(cmd1, shell=True, stderr=subprocess.STDOUT)
-        subprocess.check_output(cmd2, shell=True, stderr=subprocess.STDOUT)
-        subprocess.check_output(cmd3, shell=True, stderr=subprocess.STDOUT)
+        run_command(cmd1)
+        run_command(cmd2)
+        run_command(cmd3)
 
     elif model_type == "joint":
         if pretrained: 
