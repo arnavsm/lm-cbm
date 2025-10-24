@@ -194,7 +194,7 @@ def main(args):
             f"-scheduler {scheduler} -scheduler_step {scheduler_step} -bottleneck"
         )
         cmd2 = (
-            f"python3 CUB/generate_new_data.py ExtractConcepts "
+            f"python3 ConceptBottleneck/CUB/generate_new_data.py ExtractConcepts "
             f"--model_path results/{dataset}/sequential/concept/best_model_42.pth "
             f"--data_dir {dataset_folder}/{dataset}/preprocessed -num_classes {num_classes} "
             f"--out_dir results/{dataset}/sequential/output/"
