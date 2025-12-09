@@ -196,7 +196,7 @@ def main(args):
         cmd2 = (
             f"python3 ConceptBottleneck/CUB/generate_new_data.py ExtractConcepts "
             f"--model_path results/{dataset}/sequential/concept/best_model_42.pth "
-            f"--data_dir {dataset_folder}/{dataset}/preprocessed -num_classes {num_classes} "
+            f"--data_dir {dataset_folder}/{dataset}/preprocessed "
             f"--out_dir results/{dataset}/sequential/output/"
         )
         cmd3 = (
@@ -206,8 +206,11 @@ def main(args):
             f"-encoder_model {encoder_model} -lr 0.001 "
             f"-scheduler {scheduler} -scheduler_step {scheduler_step}"
         )
+        print("\n\n\n\nRunning Command 1\n\n\n\n")
         run_command(cmd1)
+        print("\n\n\n\nRunning Command 2\n\n\n\n")
         run_command(cmd2)
+        print("\n\n\n\nRunning Command 3\n\n\n\n")
         run_command(cmd3)
 
     elif model_type == "joint":
