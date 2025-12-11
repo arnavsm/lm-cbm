@@ -2,7 +2,7 @@ Training:
 Independent Enc: d4940a5b
 Joint: fa9f113d
 Independent: 6717bd49
-Sequential: 94852b9f?
+Sequential: 8fb33ea5
 
 results/vindxr/sequential/concept/best_model_42.pth
 

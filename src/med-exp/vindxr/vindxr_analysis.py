@@ -151,9 +151,10 @@ with torch.no_grad():
     initial_predictions = np.row_stack(initial_predictions)
 
 results_by_part_mask = {}
-test_data_num = 100 # Change
+test_data_num = 10 # Change by Seeing How Many Valid Pairs How Many Total
 valid_pairs = [(i,j) for i in range(len(concepts)) for j in range(len(concepts))
                if len([k for k in range(len(test_pkl)) if test_pkl[k]['attribute_label'][i] == 1 and test_pkl[k]['attribute_label'][j] == 1]) > test_data_num]
+print(valid_pairs)
 
 for main_part, mask_part in tqdm(valid_pairs, desc="Main Part Loop"):
     if relevant_concepts[main_part] not in results_by_part_mask:
