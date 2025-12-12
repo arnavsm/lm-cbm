@@ -1,0 +1,69 @@
+amespace(dataset='cub', exp='Concept_XtoC', seed=42, log_dir='models/vindxr/8fb33ea5/concept', batch_size=64, epochs=25, save_step=1000, lr=0.01, weight_decay=4e-05, pretrai
+ned=True, use_residual=False, one_batch=False, freeze=False, use_aux=True, use_unknown=False, use_attr=True, attr_loss_weight=1.0, no_img=False, bottleneck=True, weighted_los
+s='multiple', uncertain_labels=False, n_attributes=22, expand_dim=0, n_class_attr=2, data_dir='/DATA/arnav/vindxr/preprocessed', image_dir='images', resampling=False, train_a
+ddition='', end2end=False, optimizer='adam', ckpt='1', scheduler_step=30, normalize_loss=True, use_relu=False, use_sigmoid=False, connect_CY=False, num_classes=6, encoder_mod
+el='inceptionv3', expand_dim_encoder=0, num_middle_encoder=0, mask_loss_weight=1.0, load_model='none', train_variation='none', scale_lr=5, scale_factor=1.5, adversarial_epsil
+on=0.01, adversarial_weight=1.5, scheduler='none', concept_restriction=None, three_class=False, experiment_name='CUB')                                                        
+[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]                                                                                                            
+Stop epoch:  60                                                                                                                                                               
+train data path: /DATA/arnav/vindxr/preprocessed/train.pkl                                                                                                                    
+Retraining!!!                                                                                                                                                                 
+On epoch 0                                                                                                                                                                    
+New model best model at epoch 0                                                                                                                                               
+Epoch [0]:      Train loss: 0.2808      Train accuracy: 91.9355 Train concept accuracy: 91.9355 Train concept auc: 0.0000       Val loss: 0.2808        Val acc: 91.9355 Val c
+oncept acc: 91.9355 Val concept auc: 0.0000 Best val epoch: 0                                                                                                                 
+Current lr: [0.01]                                                                                                                                                            
+On epoch 1                                                                                                                                                                    
+New model best model at epoch 1                                                                                                                                               
+Epoch [1]:      Tr
+
+Epoch [24]:     Train loss: 0.0232      Train accuracy: 99.6811 Train concept accuracy: 99.6811 Train concept auc: 0.0000       Val loss: 0.0232        Val acc: 99.6811 Val c
+oncept acc: 99.6811 Val concept auc: 0.0000 Best val epoch: 24                         
+Saving the model again to models/vindxr/8fb33ea5/concept                               
+
+
+
+
+Running Command 2
+
+
+
+
+/home/arnav/work/med-cbm/ConceptBottleneck/CUB/generate_new_data.py:178: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model = torch.load(model_path)
+Traceback (most recent call last):
+  File "/home/arnav/work/med-cbm/ConceptBottleneck/CUB/generate_new_data.py", line 334, in <module>
+    create_logits_data(args.model_path, args.out_dir, args.data_dir, args.use_relu, args.use_sigmoid)
+  File "/home/arnav/work/med-cbm/ConceptBottleneck/CUB/generate_new_data.py", line 181, in create_logits_data
+    create_new_dataset(out_dir, 'attribute_label', get_logits_train, datasets=['train'], data_dir=data_dir)
+  File "/home/arnav/work/med-cbm/ConceptBottleneck/CUB/generate_new_data.py", line 271, in create_new_dataset
+    os.mkdir(out_dir)
+FileNotFoundError: [Errno 2] No such file or directory: 'results/vindxr/sequential/output/'
+
+
+
+
+Running Command 3
+
+
+
+
+Namespace(dataset='cub', exp='Sequential_CtoY', seed=42, log_dir='models/vindxr/8fb33ea5/bottleneck', batch_size=64, epochs=25, save_step=1000, lr=0.001, weight_decay=5e-05, pretrained=False, use_residual=False, one_batch=False, freeze=False, use_aux=False, use_unknown=False, use_attr=True, attr_loss_weight=1.0, no_img=True, bottleneck=False, weighted_loss='', uncertain_labels=False, n_attributes=22, expand_dim=0, n_class_attr=2, data_dir='results/vindxr/sequential/output', image_dir='images', resampling=False, train_addition='', end2end=False, optimizer='adam', ckpt='', scheduler_step=30, normalize_loss=False, use_relu=False, use_sigmoid=False, connect_CY=False, num_classes=6, encoder_model='inceptionv3', expand_dim_encoder=0, num_middle_encoder=0, mask_loss_weight=1.0, load_model='none', train_variation='none', scale_lr=5, scale_factor=1.5, adversarial_epsilon=0.01, adversarial_weight=1.5, scheduler='none', concept_restriction=None, three_class=False, experiment_name='CUB')
+None
+Stop epoch:  30
+train data path: results/vindxr/sequential/output/train.pkl
+Traceback (most recent call last):
+  File "/home/arnav/work/med-cbm/ConceptBottleneck/experiments.py", line 104, in <module>
+    run_experiments(dataset, args)
+  File "/home/arnav/work/med-cbm/ConceptBottleneck/experiments.py", line 46, in run_experiments
+    train_Chat_to_y_and_test_on_Chat(*args)
+  File "/home/arnav/work/med-cbm/ConceptBottleneck/CUB/train.py", line 467, in train_Chat_to_y_and_test_on_Chat
+    train(model, args)
+  File "/home/arnav/work/med-cbm/ConceptBottleneck/CUB/train.py", line 328, in train
+    train_loader = load_data([train_data_path], args.use_attr, args.no_img, args.batch_size, args.uncertain_labels, image_dir=args.image_dir, \
+  File "/home/arnav/work/med-cbm/ConceptBottleneck/CUB/dataset.py", line 211, in load_data
+    dataset = CUBDataset(pkl_paths, use_attr, no_img, uncertain_label, image_dir, n_class_attr, experiment_name,transform,path_transform = path_transform,concept_restriction=concept_restriction)
+  File "/home/arnav/work/med-cbm/ConceptBottleneck/CUB/dataset.py", line 39, in __init__
+    self.data.extend(pickle.load(open(file_path, 'rb')))
+FileNotFoundError: [Errno 2] No such file or directory: 'results/vindxr/sequential/output/train.pkl'
+arnav@iith2:~/work/med-cbm$ 
