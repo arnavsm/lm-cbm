@@ -2,12 +2,12 @@ import pickle
 
 
 
-pkl_path = "/DATA/arnav/vindxr/preprocessed/bboxe.pkl"
-with open(pkl_path, "rb") as f:
-    data = pickle.load(f)
-print(data[0])
+# pkl_path = "/DATA/arnav/vindxr/preprocessed/bboxe.pkl"
+# with open(pkl_path, "rb") as f:
+#     data = pickle.load(f)
+# print(data[0])
 
-print("Number of instances in test:", len(data))
+# print("Number of instances in test:", len(data))
 
 train_pkl_path = "/DATA/arnav/vindxr/preprocessed/train.pkl"
 with open(train_pkl_path, "rb") as f:

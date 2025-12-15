@@ -176,8 +176,12 @@ def create_logits_data(model_path, out_dir, data_dir='', use_relu=False, use_sig
     Replace attribute labels in data_dir with the logits output by the model from model_path and save the new data to out_dir
     """
     model = torch.load(model_path) 
-    get_logits_train = lambda d: inference(d['img_path'], model, use_relu, use_sigmoid, is_train=True)
-    get_logits_test = lambda d: inference(d['img_path'], model, use_relu, use_sigmoid, is_train=False)
+    get_logits_train = lambda d: inference(
+    d['img_path'], model, use_relu, use_sigmoid, is_train=True, data_dir=data_dir
+    )
+    get_logits_test = lambda d: inference(
+        d['img_path'], model, use_relu, use_sigmoid, is_train=False, data_dir=data_dir
+    )
     create_new_dataset(out_dir, 'attribute_label', get_logits_train, datasets=['train'], data_dir=data_dir)
     create_new_dataset(out_dir, 'attribute_label', get_logits_train, datasets=['val', 'test'], data_dir=data_dir)
 
@@ -189,7 +193,7 @@ def get_representation_linear_probe(model_path, layer_idx, out_dir, data_dir):
     create_new_dataset(out_dir, 'representation_logits', get_representation_test, datasets=['val', 'test'], data_dir=data_dir)
 
 
-def inference(img_path, model, use_relu, use_sigmoid, is_train, resol=299, layer_idx=None):
+def inference(img_path, model, use_relu, use_sigmoid, is_train, data_dir, resol=299, layer_idx=None):
     """
     For a single image stored in img_path, run inference using model and return A\hat (if layer_idx is None) or values extracted from layer layer_idx 
     """
@@ -209,7 +213,9 @@ def inference(img_path, model, use_relu, use_sigmoid, is_train, resol=299, layer
             transforms.ToTensor(),  # implicitly divides by 255
             transforms.Normalize(mean=[0.5, 0.5, 0.5], std=[2, 2, 2])
         ])
-    img_path = "../../cem/cem/"+img_path
+    img_path = os.path.join(data_dir, img_path)
+    # if not os.path.isabs(img_path):
+    #     img_path = os.path.join(data_dir, img_path)
     # Trim unnecessary paths
     img = Image.open(img_path).convert('RGB')
     img_tensor = transform(img).unsqueeze(0)
