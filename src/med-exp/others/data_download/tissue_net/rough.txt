@@ -1,0 +1,9 @@
+https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/undiagnosed_conizations/undiagnosed_conizations_metadata.csv
+https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/undiagnosed_biopsies/undiagnosed_biopsies_metadata.csv
+https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/fully_annotated_biopsies/annotations.csv
+https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/fully_annotated_biopsies/annotated_biopsies_metadata.csv
+https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/fully_annotated_biopsies/annotated_biopsies_labels.csv
+https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/diagnosed_conizations/diagnosed_conizations_metadata.csv
+https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/diagnosed_biopsies/diagnosed_biopsies_metadata.csv
+https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/diagnosed_biopsies/diagnosed_biopsies_labels.csv
+https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/diagnosed_conizations/diagnosed_conizations_labels.csv

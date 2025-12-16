@@ -1,0 +1,8 @@
+https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/fully_annotated_biopsies/fully_annotated_biopsies_images.zip
+https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/diagnosed_conizations/diagnosed_conizations_images.zip
+https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/diagnosed_biopsies/diagnosed_biopsies_images.zip
+https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/undiagnosed_conizations/undiagnosed_conizations_images.zip
+https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/undiagnosed_biopsies/undiagnosed_biopsies_images.zip
+
+
+

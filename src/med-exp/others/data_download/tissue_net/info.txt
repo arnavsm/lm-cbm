@@ -1,0 +1,4 @@
+diagnosed_conizations_images.zip:   3%|##9                                                                                       | 908M/28.0G [05:17<5:50:39, 1.29MB/s]
+fully_annotated_biopsies_images.zip:   1%|6                                                                                      | 949M/122G [05:18<11:49:38, 2.85MB/s]
+diagnosed_biopsies_images.zip:   1%|5                                                                                           | 1.07G/187G [05:18<18:38:31, 2.77MB/s]
+undiagnosed_conizations_images.zip:   0%|2                                                                                       | 908M/335G [05:17<24:21:57, 3.81MB/s]
