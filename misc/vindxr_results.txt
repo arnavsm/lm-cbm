@@ -2,4 +2,4 @@ Training-
 Independent Enc: d4940a5b
 Joint: fa9f113d
 Independent: 6717bd49
-Sequential: dfa7a0bb
+Sequential: ff5d0a58

@@ -2,6 +2,8 @@
 Create variants of the initial CUB dataset
 """
 import os
+import warnings
+warnings.filterwarnings('ignore')
 import sys
 import copy
 import torch
@@ -176,14 +178,19 @@ def create_logits_data(model_path, out_dir, data_dir='', use_relu=False, use_sig
     Replace attribute labels in data_dir with the logits output by the model from model_path and save the new data to out_dir
     """
     model = torch.load(model_path) 
+    print("Model Loaded!")
     get_logits_train = lambda d: inference(
     d['img_path'], model, use_relu, use_sigmoid, is_train=True, data_dir=data_dir
     )
+    print("Inference Done for Train!")
     get_logits_test = lambda d: inference(
         d['img_path'], model, use_relu, use_sigmoid, is_train=False, data_dir=data_dir
     )
+    print("Inference Done for Test!")
     create_new_dataset(out_dir, 'attribute_label', get_logits_train, datasets=['train'], data_dir=data_dir)
-    create_new_dataset(out_dir, 'attribute_label', get_logits_train, datasets=['val', 'test'], data_dir=data_dir)
+    print("Dataset Created for Train!")
+    create_new_dataset(out_dir, 'attribute_label', get_logits_test, datasets=['val', 'test'], data_dir=data_dir)
+    print("Dataset Created for Test")
 
 def get_representation_linear_probe(model_path, layer_idx, out_dir, data_dir):
     model = torch.load(model_path)
@@ -213,9 +220,11 @@ def inference(img_path, model, use_relu, use_sigmoid, is_train, data_dir, resol=
             transforms.ToTensor(),  # implicitly divides by 255
             transforms.Normalize(mean=[0.5, 0.5, 0.5], std=[2, 2, 2])
         ])
-    img_path = os.path.join(data_dir, img_path)
-    # if not os.path.isabs(img_path):
-    #     img_path = os.path.join(data_dir, img_path)
+    # img_path = os.path.join(data_dir, img_path)
+    img_path = os.path.join(
+        os.path.dirname(os.path.dirname(data_dir)),
+        img_path
+    )
     # Trim unnecessary paths
     img = Image.open(img_path).convert('RGB')
     img_tensor = transform(img).unsqueeze(0)

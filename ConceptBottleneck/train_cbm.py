@@ -196,7 +196,7 @@ def main(args):
         cmd2 = (
             f"python3 ConceptBottleneck/CUB/generate_new_data.py ExtractConcepts "
             f"--model_path {log_folder}/concept/best_model_42.pth " # f"--model_path results/{dataset}/sequential/concept/best_model_42.pth
-            f"--data_dir {dataset_folder} "
+            f"--data_dir {dataset_folder}/{dataset}/preprocessed "
             f"--out_dir results/{dataset}/sequential/output/"
         )
         cmd3 = (
