@@ -118,8 +118,28 @@ def run_cem_model(model,x,detach=True):
     
     return y_pred, c_pred.T
 
-def run_independent_model(model,x):
+def run_independent_model(model, x):
     """Run a independent model and get the y_pred and c_pred
+    
+    Arguments: 
+        model: An array with the bottleneck and bottleneck parts of the model
+        x: Numpy array that we run through the model
+
+    Returns:
+        Two Torch Tensors: y_pred and c_pred
+    """
+    
+    concept_model = model[0]
+    bottleneck_model = model[1]
+    
+    c_raw = concept_model(x)
+    c_pred = torch.stack(c_raw).permute(1, 0, 2).squeeze(-1)
+    y_pred = bottleneck_model((c_pred>0).int().float())
+        
+    return y_pred, c_pred.T
+
+def run_sequential_model(model, x):
+    """Run a seuqntial model and get the y_pred and c_pred
     
     Arguments: 
         model: An array with the bottleneck and bottleneck parts of the model
@@ -206,6 +226,7 @@ def get_accuracy(model,model_function,dataset, name):
             y_pred = logits_to_index(model_function(model, x.to(device))[0].detach())
 
             total_datapoints += len(y)
+            y = y.to(y_pred.device)
             correct_datapoints += torch.sum(y_pred == y).item()  # Use .item() to get a Python number
 
     return correct_datapoints/total_datapoints
@@ -659,7 +680,21 @@ def get_synthetic_model(dataset_name,parameters):
         
         r = concept_model.eval()
         r = bottleneck_model.eval() 
-        return [concept_model,bottleneck_model]
+        return [concept_model, bottleneck_model]
+    
+    elif 'model_type' in parameters and parameters['model_type'] == 'sequential':
+        concept_location =  "models/{}/concept/best_model_{}.pth".format(log_folder,parameters['seed'])
+        concept_model = torch.load(concept_location,map_location='cpu')
+
+        bottleneck_location =  "models/{}/bottleneck/best_model_{}.pth".format(log_folder,parameters['seed'])
+        bottleneck_model = torch.load(bottleneck_location,map_location='cpu')
+
+        if 'encoder_model' in parameters and 'mlp' in parameters['encoder_model']:
+            concept_model.encoder_model = True
+        
+        r = concept_model.eval()
+        r = bottleneck_model.eval() 
+        return [concept_model, bottleneck_model]
 
     else:
         joint_location = "models/{}/joint/best_model_{}.pth".format(log_folder,parameters['seed'])

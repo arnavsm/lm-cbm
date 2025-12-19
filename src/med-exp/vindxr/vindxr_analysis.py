@@ -2,6 +2,7 @@
 
 import sys
 import os
+import argparse
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -32,10 +33,23 @@ torch.cuda.set_per_process_memory_fraction(0.5)
 torch.set_num_threads(1)
 logging.basicConfig(level=logging.INFO)
 
-seed = 42
-encoder_model = "inceptionv3"
-model_type = "joint"  # options: joint, cem, probcbm
-train_variation = "none"
+parser = argparse.ArgumentParser()
+parser.add_argument("--seed", type=int, default=42)
+parser.add_argument(
+    "--model_type",
+    type=str,
+    default="joint",
+    choices=["joint", "independent", "sequential"]
+)
+parser.add_argument("--encoder_model", type=str, default="inceptionv3")
+parser.add_argument("--train_variation", type=str, default="none")
+
+args = parser.parse_args()
+
+seed = args.seed
+model_type = args.model_type
+encoder_model = args.encoder_model
+train_variation = args.train_variation
 
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 print(f"{device}")
@@ -85,7 +99,7 @@ for img_id, concept_bbox_dict in bboxes.items():
 # -------------------------------
 logging.info("Initializing model...")
 if model_type != 'joint':
-    joint_model = get_synthetic_model("vindxr", {'model_type': model_type, 'dataset': 'vindxr', 'seed': seed})
+    v_model = get_synthetic_model("vindxr", {'model_type': model_type, 'dataset': 'vindxr', 'seed': seed})
 else:
     parameters = {
         'dataset': 'vindxr',
@@ -97,15 +111,23 @@ else:
         'train_variation': train_variation,
         'model_type': model_type,
     }
-    joint_model = get_synthetic_model("vindxr", parameters)
+    v_model = get_synthetic_model("vindxr", parameters)
 
-joint_model = joint_model.to(device)
-
-run_model_function = run_joint_model
-if model_type == "cem":
-    run_model_function = run_cem_model
-elif model_type == "probcbm":
-    run_model_function = run_probcbm_model
+if model_type == "joint":
+    run_model_function = run_joint_model
+    v_model = v_model.to(device)
+# elif model_type == "cem":
+#     run_model_function = run_cem_model
+# elif model_type == "probcbm":
+#     run_model_function = run_probcbm_model
+elif model_type == "independent":
+    run_model_function = run_independent_model
+    v_model = [v_model[0].to(device), v_model[1].to(device)]
+elif model_type == "sequential":
+    run_model_function = run_sequential_model
+    v_model = [v_model[0].to(device), v_model[1].to(device)]
+else:
+    raise ValueError(f"Unknown model_type {model_type}")
 
 # -------------------------------
 # Dataset Inspection Example
@@ -120,19 +142,18 @@ elif model_type == "probcbm":
 # Accuracy
 # -------------------------------
 logging.info("Evaluating accuracy...")
-train_acc = get_accuracy(joint_model, run_model_function, train_loader, "VindrX (Train)")
-val_acc   = get_accuracy(joint_model, run_model_function, val_loader, "VindrX (Validation)")
-test_acc  = get_accuracy(joint_model, run_model_function, test_loader, "VindrX (Test)")
+train_acc = get_accuracy(v_model, run_model_function, train_loader, "VindrX (Train)")
+val_acc   = get_accuracy(v_model, run_model_function, val_loader, "VindrX (Validation)")
+# test_acc  = get_accuracy(v_model, run_model_function, test_loader, "VindrX (Test)")
 
 print("Train Accuracy:", train_acc)
 print("Val Accuracy:", val_acc)
-print("Test Accuracy:", test_acc)
+# print("Test Accuracy:", test_acc)
 
-if model_type == 'joint':
-    concept_acc = get_concept_accuracy_by_concept(joint_model, run_model_function, test_loader, "VindrX (Test, Concept Accuracy)")
-    locality_intervention = float(1 - torch.mean(concept_acc).detach().numpy())
-    json.dump({'locality_intervention': locality_intervention},
-              open(f"results/vindxr/locality_intervention_{seed}.json", "w"))
+# if model_type != 'joint':
+concept_acc = get_concept_accuracy_by_concept(v_model, run_model_function, test_loader, "VindrX (Test, Concept Accuracy)")
+locality_intervention = float(1 - torch.mean(concept_acc).detach().numpy())
+json.dump({'locality_intervention': locality_intervention}, open(f"results/vindxr/locality_intervention_{model_type}_{seed}.json", "w"))
 
 torch.cuda.empty_cache()
 
@@ -145,7 +166,7 @@ initial_predictions = []
 with torch.no_grad():
     for data_point in tqdm(test_loader, desc="Initial Predictions"):
         x, y, c = data_point
-        _, initial_pred_batch = run_model_function(joint_model, x.to(device))
+        _, initial_pred_batch = run_model_function(v_model, x.to(device))
         initial_pred_batch = torch.sigmoid(initial_pred_batch.detach().cpu().T)
         initial_predictions.append(initial_pred_batch.numpy())
     initial_predictions = np.row_stack(initial_predictions)
@@ -180,7 +201,7 @@ for main_part, mask_part in tqdm(valid_pairs, desc="Main Part Loop"):
     masked_dataset = torch.stack(masked_dataset)
 
     with torch.no_grad():
-        _, final_pred_batch = run_model_function(joint_model, masked_dataset.to(device))
+        _, final_pred_batch = run_model_function(v_model, masked_dataset.to(device))
         final_pred_batch = torch.sigmoid(final_pred_batch.detach().cpu().T)
         final_predictions = final_pred_batch.numpy()
 
@@ -204,9 +225,9 @@ results = {
     },
     'train_acc': train_acc,
     'val_acc': val_acc,
-    'test_acc': test_acc,
+    # 'test_acc': test_acc,
 }
 
 os.makedirs("results/vindxr", exist_ok=True)
-json.dump(results, open(f"results/vindxr/mask_{train_variation}_{seed}.json", "w"))
+json.dump(results, open(f"results/vindxr/mask_{model_type}_{train_variation}_{seed}.json", "w"))
 print("VindrX experiment completed and results saved!")
