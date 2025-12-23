@@ -1,5 +1,0 @@
-Training-
-Independent Enc: d4940a5b
-Joint: fa9f113d
-Independent: 6717bd49
-Sequential: ff5d0a58
